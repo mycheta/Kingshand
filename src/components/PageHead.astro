@@ -1,0 +1,9 @@
+---
+interface Props { title: string; lede: string }
+const { title, lede } = Astro.props;
+---
+<section class="page-head patterned">
+  <h1 class="rise"><span class="line"><span>{title}</span></span></h1>
+  <p class="lede">{lede}</p>
+  <slot />
+</section>

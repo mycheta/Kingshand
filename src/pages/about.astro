@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Photo from '../components/Photo.astro';
+import Cta from '../components/Cta.astro';
+
+const checks = [
+  ['Detailed identity checks', 'We confirm that our people are who they say they are.'],
+  ['Three character references', 'Three references are checked for character, not just one.'],
+  ['DBS checks in the UK', 'For UK-based personnel, where applicable.'],
+  ['Police Character Certificates in Nigeria', 'For our Nigerian personnel.'],
+];
+const promises = [
+  ['Agreed before we start', 'We settle what’s covered, and for ongoing website care how often updates are made, before work begins.'],
+  ['Someone to speak to', 'Our virtual assistant service comes with a dedicated management team that oversees the work and gives your business a point of contact.'],
+  ['Straight answers', 'We publish prices where we can. Where something is outside our control, such as app store approval, we say so.'],
+  ['UK-based and insured', 'Kingshand is a trading business of Custoris Ltd.'],
+];
+---
+<Base title="About | Kingshand" description="How Kingshand looks after customers and screens its people. A trading business of Custoris Ltd.">
+  <PageHead title="Service fit for a king" lede="Kingshand exists to treat customers like royalty: attentively, courteously and without making anything harder than it needs to be." />
+
+  <figure class="band-photo reveal">
+    <Photo slot="team" sizes="(max-width: 1200px) 100vw, 1150px" widths={[800, 1400, 2000]} loading="eager" />
+  </figure>
+
+  <section class="decree" aria-label="Our purpose">
+    <p class="read">A king’s hand was the person trusted to *get *things *done. That is the job we want. Not another supplier for you to chase, but a pair of hands you can *rely *on, so your attention stays where only *you can put it.</p>
+  </section>
+
+  <section class="section split">
+    <div class="section-head reveal">
+      <h2>How we look after you</h2>
+      <figure class="side-photo"><Photo slot="care" sizes="(max-width: 900px) 100vw, 40vw" /></figure>
+    </div>
+    <dl class="promises">
+      {promises.map(([dt, dd]) => <div><dt>{dt}</dt><dd>{dd}</dd></div>)}
+    </dl>
+  </section>
+
+  <section class="trust" id="checks">
+    <div class="trust-head">
+      <h2>Checked before they reach your door</h2>
+      <p>Our people work in the UK and Nigeria. This is what our personnel screening includes.</p>
+    </div>
+    <ol class="checks">
+      {checks.map(([h, p]) => <li><h3>{h}</h3><p>{p}</p></li>)}
+    </ol>
+  </section>
+
+  <Cta heading="Meet your new right hand." line="Tell us what you need looked after." />
+</Base>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72" fill="none" stroke="#000" stroke-width="1.25">
+  <!-- interlocking rings, taken from the ring in the Kingshand emblem -->
+  <circle cx="36" cy="36" r="25.5"/>
+  <circle cx="0" cy="0" r="25.5"/>
+  <circle cx="72" cy="0" r="25.5"/>
+  <circle cx="0" cy="72" r="25.5"/>
+  <circle cx="72" cy="72" r="25.5"/>
+  <path d="M36 31.5 40.500 36 36 40.500 31.500 36Z"/>
+</svg>

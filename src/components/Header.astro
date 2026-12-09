@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+
+const nav = [
+  { href: '/services/', label: 'Services' },
+  { href: '/about/', label: 'About' },
+  { href: '/faq/', label: 'FAQ' },
+  { href: '/contact/', label: 'Contact' },
+];
+const here = Astro.url.pathname;
+---
+<header class="bar">
+  <a class="brand" href="/">
+    <Image src={logo} alt="" width={53} densities={[2, 3]} loading="eager" />
+    <span>Kingshand</span>
+  </a>
+  <nav id="menu" aria-label="Main">
+    {nav.map((n) => <a href={n.href} aria-current={here === n.href ? 'page' : undefined}>{n.label}</a>)}
+  </nav>
+  <div class="tools">
+    <button class="icon theme-toggle" type="button" aria-label="Switch colour theme">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"></path></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"></path></svg>
+    </button>
+    <a class="btn btn-small" href="/contact/">Enquire</a>
+    <button class="icon menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
+  </div>
+  <i class="progress" aria-hidden="true"></i>
+</header>

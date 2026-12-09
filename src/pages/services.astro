@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Photo from '../components/Photo.astro';
+import Cta from '../components/Cta.astro';
+import { services } from '../data/services';
+---
+<Base title="Services and prices | Kingshand" description="Website development, maintenance, apps, social media management and managed virtual assistants.">
+  <PageHead title="Services and prices" lede="Prices are shown where we can fix them. Apps are quoted, because no two are the same.">
+    <nav class="jump" aria-label="Services on this page">
+      {services.map((s) => <a href={`#${s.id}`}>{s.name}</a>)}
+    </nav>
+  </PageHead>
+
+  <section class="section">
+    <div class="stack">
+      {services.map((s) => (
+        <article class={`service tone-${s.tone}`} id={s.id}>
+          <div class="service-body">
+            <h2>{s.name}</h2>
+            <p>{s.long}</p>
+            <ul>{s.items.map((i) => <li>{i}</li>)}</ul>
+            <p class="fit"><b>Right for you if</b> {s.fit}</p>
+          </div>
+          <figure class="service-media">
+            <Photo slot={s.id as 'websites'} sizes="(max-width: 900px) 100vw, 40vw" />
+          </figure>
+          <div class="service-price">
+            {s.price
+              ? <p><strong>{s.price}</strong>{s.per && <> <span>{s.per}</span></>}</p>
+              : <p><strong class="words">Priced to your project</strong></p>}
+            <a class="btn" href={`/contact/?service=${s.id}`}>{s.cta}</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <Cta heading="Not sure which you need?" line="Describe the problem and we’ll talk it through." button="Ask us" />
+</Base>

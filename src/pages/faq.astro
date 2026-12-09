@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Cta from '../components/Cta.astro';
+import { faq } from '../data/faq';
+---
+<Base title="Questions | Kingshand" description="Prices, scope and screening: answers about Kingshand services.">
+  <PageHead title="Questions, answered" lede="The things people usually want to know before handing something over." />
+
+  <section class="section qa">
+    {faq.map((group) => (
+      <div class="qa-group">
+        <h2>{group.title}</h2>
+        <div>
+          {group.items.map((item) => (
+            <details>
+              <summary>{item.q}<span aria-hidden="true"></span></summary>
+              <p set:html={item.a} />
+            </details>
+          ))}
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <Cta heading="Still wondering about something?" line="Ask us directly." button="Ask a question" />
+</Base>

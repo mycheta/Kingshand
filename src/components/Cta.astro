@@ -1,0 +1,12 @@
+---
+import Arrow from './Arrow.astro';
+interface Props { heading: string; line: string; button?: string }
+const { heading, line, button = 'Start an enquiry' } = Astro.props;
+---
+<section class="cta">
+  <div class="reveal">
+    <h2>{heading}</h2>
+    <p>{line}</p>
+  </div>
+  <a class="btn" href="/contact/">{button}<Arrow /></a>
+</section>

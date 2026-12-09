@@ -1,0 +1,18 @@
+---
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/services/', label: 'Services' },
+  { href: '/about/', label: 'About' },
+  { href: '/faq/', label: 'FAQ' },
+  { href: '/contact/', label: 'Contact' },
+];
+---
+<footer>
+  <p class="word" aria-hidden="true">Kingshand</p>
+  <div class="foot">
+    <p>Kingshand is a trading business of Custoris Ltd.<br />UK-based and insured.</p>
+    <nav aria-label="Footer">
+      {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+    </nav>
+  </div>
+</footer>

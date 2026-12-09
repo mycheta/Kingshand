@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import Cta from '../components/Cta.astro';
+import Photo from '../components/Photo.astro';
+import { services } from '../data/services';
+---
+<Base
+  title="Kingshand | Websites, apps, social media and virtual assistants"
+  description="You wear the crown. We handle the rest. Websites, apps, social media and managed virtual assistants from a UK-based, insured team."
+>
+  <section class="hero patterned">
+    <h1 class="rise">
+      <span class="line"><span>You wear the crown.</span></span>
+      <span class="line second"><span>We handle the rest.</span></span>
+    </h1>
+    <p class="lede">Websites, apps, social media and virtual assistants for your business, from a UK-based and insured team that treats you like royalty.</p>
+    <div class="actions">
+      <a class="btn" href="/contact/">Start an enquiry<Arrow /></a>
+      <a class="link" href="/services/">See services and prices</a>
+    </div>
+    <figure class="hero-photo">
+      <Photo slot="hero" sizes="(max-width: 900px) 100vw, 1150px" widths={[800, 1600, 2200]} loading="eager" />
+    </figure>
+  </section>
+
+  <section class="decree" aria-label="Why Kingshand">
+    <p class="read">Royalty never chased every email, wrote every post or fixed the gates themselves. They had *trusted *hands. Kingshand is that for your business. Tell us what needs doing, and we take it *off *your *desk, with care, courtesy and *ease.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head reveal">
+      <h2>What we take off your hands</h2>
+      <p>Five services. Pick one, or hand us several.</p>
+    </div>
+    <ul class="rows">
+      {services.map((s) => (
+        <li>
+          <a href={`/services/#${s.id}`}>
+            <span class="row-name">{s.name}</span>
+            <span class="row-text">{s.short}</span>
+            <span class="row-price">
+              {s.price || 'Request a quote'}
+              {s.per && <small>{s.per}</small>}
+            </span>
+            <Arrow />
+          </a>
+          <Photo slot={s.id as 'websites'} class="row-photo" widths={[480, 800]} sizes="320px" />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section steps-wrap">
+    <div class="section-head reveal">
+      <h2>Ease, from the first message</h2>
+    </div>
+    <ol class="steps">
+      <li><h3>Say the word</h3><p>Send us a few lines about what you’d like off your plate. No need for a formal brief.</p></li>
+      <li><h3>We agree the details</h3><p>What’s covered is settled with you before work begins, so there are no grey areas.</p></li>
+      <li><h3>Consider it handled</h3><p>We get on with the work, and you get back to running your business.</p></li>
+    </ol>
+  </section>
+
+  <section class="band">
+    <div class="reveal">
+      <h2>Checked before they reach your door</h2>
+      <p>You may be trusting us with your inbox, your accounts and your customers. We screen our personnel.</p>
+      <a class="link" href="/about/#checks">How we screen our people</a>
+    </div>
+    <ul class="seals">
+      <li>Detailed identity checks</li>
+      <li>Three character references</li>
+      <li>DBS checks for UK personnel, where applicable</li>
+      <li>Police Character Certificates for Nigerian personnel</li>
+    </ul>
+  </section>
+
+  <Cta heading="Take your seat." line="We’ll take the to-do list." />
+</Base>
