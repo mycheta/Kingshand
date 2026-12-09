@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Arrow from '../components/Arrow.astro';
 import Cta from '../components/Cta.astro';
 import Photo from '../components/Photo.astro';
+import Price from '../components/Price.astro';
 import { services } from '../data/services';
 ---
 <Base
@@ -40,7 +41,7 @@ import { services } from '../data/services';
             <span class="row-name">{s.name}</span>
             <span class="row-text">{s.short}</span>
             <span class="row-price">
-              {s.price || 'Request a quote'}
+              {s.price ? <Price gbp={s.price} ngn={s.priceNgn} /> : 'Request a quote'}
               {s.per && <small>{s.per}</small>}
             </span>
             <Arrow />

@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Photo from '../components/Photo.astro';
 import Cta from '../components/Cta.astro';
+import Price from '../components/Price.astro';
 import { services } from '../data/services';
 ---
 <Base title="Services and prices | Kingshand" description="Website development, maintenance, apps, social media management and managed virtual assistants.">
@@ -27,7 +28,7 @@ import { services } from '../data/services';
           </figure>
           <div class="service-price">
             {s.price
-              ? <p><strong>{s.price}</strong>{s.per && <> <span>{s.per}</span></>}</p>
+              ? <p><strong><Price gbp={s.price} ngn={s.priceNgn} /></strong>{s.per && <> <span>{s.per}</span></>}</p>
               : <p><strong class="words">Priced to your project</strong></p>}
             <a class="btn" href={`/contact/?service=${s.id}`}>{s.cta}</a>
           </div>

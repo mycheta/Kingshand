@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { enquiry } from '../config';
+
+const mail = `mailto:${enquiry.email}`;
+---
+<Base title="Privacy policy | Kingshand" description="How Kingshand handles personal information.">
+  <PageHead title="Privacy policy" lede="What we collect, why, and your rights over it." />
+
+  <section class="section legal">
+    <h2>Who is responsible</h2>
+    <p>Custoris Ltd, trading as Kingshand, is the controller of your personal information. Contact us at <a href={mail}>{enquiry.email}</a>.</p>
+    <h2>What we collect</h2>
+    <p>When you enquire or work with us, we receive what you send: for example your name, email address, the service you are interested in, your message, and details needed to deliver the work. The enquiry form opens your own email app, so nothing is sent until you press send.</p>
+    <h2>Why we use it</h2>
+    <ul>
+      <li>To reply to you and prepare a quote (steps before a contract, and our legitimate interest in answering enquiries).</li>
+      <li>To deliver the services you ask for (performance of a contract).</li>
+      <li>To keep business and tax records (legal obligation).</li>
+    </ul>
+    <h2>Who sees it</h2>
+    <p>Our team, and suppliers who help us run the business, such as email and hosting providers. Our people work in the UK and Nigeria, so information may be accessed outside the UK. Where it is, we use safeguards required by UK data protection law. We do not sell your information.</p>
+    <h2>Work on your behalf</h2>
+    <p>If we handle your customers’ information, for example as your virtual assistant, we do so on your instructions and agree the data protection terms with you first.</p>
+    <h2>This website</h2>
+    <p>We do not use advertising or analytics cookies. Your theme and currency choices are saved in your browser’s local storage. Fonts are loaded from Google Fonts, so Google receives your IP address when a page loads.</p>
+    <h2>How long we keep it</h2>
+    <p>Only as long as needed for the purposes above or as the law requires, then we delete it.</p>
+    <h2>Your rights</h2>
+    <p>You can ask to see, correct, delete or move your information, or to restrict or object to its use. Email us to do this. You can also complain to the Information Commissioner’s Office at <a href="https://ico.org.uk" rel="noopener">ico.org.uk</a>.</p>
+    <p>Last updated: 9 December 2026.</p>
+  </section>
+</Base>

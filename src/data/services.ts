@@ -4,6 +4,8 @@ export interface Service {
   id: string;
   name: string;
   price: string;
+  /** Naira price, where there is one. Without it the pound price always shows. */
+  priceNgn?: string;
   per: string;
   tone: Tone;
   short: string;
@@ -39,7 +41,7 @@ export const services: Service[] = [
     fit: 'your business has a job that a purpose-built app or tool could do better.',
   },
   {
-    id: 'social', name: 'Social media management', price: '₦300,000', per: 'per month', tone: 'night',
+    id: 'social', name: 'Social media management', price: '£300', priceNgn: '₦300,000', per: 'per month', tone: 'night',
     short: 'Planning, design, video, publishing, account management and reporting.',
     long: 'Our dedicated team can handle your social media from the first idea to the performance report.',
     items: ['Content planning', 'Graphic design', 'Video creation', 'Publishing', 'Account management', 'Performance reporting'],
@@ -47,7 +49,7 @@ export const services: Service[] = [
     fit: 'you want to show up consistently without spending your evenings making posts.',
   },
   {
-    id: 'assistants', name: 'Managed virtual assistant services', price: '₦250,000', per: 'per month', tone: 'paper',
+    id: 'assistants', name: 'Managed virtual assistant services', price: '£350', priceNgn: '₦250,000', per: 'per month', tone: 'paper',
     short: 'Emails, schedules, customer enquiries and agreed admin, with management oversight.',
     long: 'Our virtual assistants can manage your day-to-day admin. A dedicated management team oversees their work and gives your business a point of contact.',
     items: ['Emails', 'Schedules', 'Customer enquiries', 'Other agreed admin', 'Managed and overseen'],

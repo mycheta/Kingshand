@@ -1,0 +1,6 @@
+---
+import { money } from '../data/money';
+interface Props { gbp: string; ngn?: string }
+const { gbp, ngn } = Astro.props;
+---
+{ngn ? <Fragment set:html={money(gbp, ngn)} /> : gbp}

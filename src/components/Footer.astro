@@ -1,4 +1,6 @@
 ---
+import { enquiry, linkedin } from '../config';
+
 const nav = [
   { href: '/', label: 'Home' },
   { href: '/services/', label: 'Services' },
@@ -10,9 +12,12 @@ const nav = [
 <footer>
   <p class="word" aria-hidden="true">Kingshand</p>
   <div class="foot">
-    <p>Kingshand is a trading business of Custoris Ltd.<br />UK-based and insured.</p>
+    <p>Kingshand is a trading business of Custoris Ltd.<br />UK-based and insured.<br /><a href={`mailto:${enquiry.email}`}>{enquiry.email}</a></p>
     <nav aria-label="Footer">
       {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+      <a href="/terms/">Terms</a>
+      <a href="/privacy/">Privacy</a>
+      <a href={linkedin} target="_blank" rel="noopener">LinkedIn</a>
     </nav>
   </div>
 </footer>

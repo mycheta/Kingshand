@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { enquiry } from '../config';
+
+const mail = `mailto:${enquiry.email}`;
+---
+<Base title="Terms and conditions | Kingshand" description="The terms for using the Kingshand website and services.">
+  <PageHead title="Terms and conditions" lede="The ground rules for using this site and working with us." />
+
+  <section class="section legal">
+    <h2>Who we are</h2>
+    <p>Kingshand is a trading business of Custoris Ltd (“we”, “us”). You can contact us at <a href={mail}>{enquiry.email}</a>.</p>
+    <h2>Using this website</h2>
+    <p>You may use this site to learn about our services and contact us. Please do not misuse it, try to gain unauthorised access to it or disrupt it. The text, design and branding belong to us or our licensors and may not be copied without permission.</p>
+    <h2>Enquiries and agreements</h2>
+    <p>Sending an enquiry does not create a contract. Before work begins we agree with you in writing what is covered, the price, the currency and the payment terms. If that agreement differs from these terms, the agreement applies.</p>
+    <h2>Prices</h2>
+    <p>Prices on this site are shown in pounds sterling and, for some services, Nigerian naira. They are set separately and are not exchange-rate conversions. The price and currency in your agreement are the ones that apply.</p>
+    <h2>Your part</h2>
+    <p>Please give us accurate information and the access we need in good time. You confirm that you have the right to use any content you give us.</p>
+    <h2>App stores and other platforms</h2>
+    <p>We help you submit apps, but each store decides whether to approve them. Social media and other third-party platforms apply their own rules, which are outside our control.</p>
+    <h2>Liability</h2>
+    <p>Nothing in these terms limits liability for death or personal injury caused by negligence, for fraud, or for anything else that cannot be limited by law. It does not affect your statutory rights. Otherwise, we are not liable for losses that were not reasonably foreseeable, or for interruptions to this website.</p>
+    <h2>Changes and law</h2>
+    <p>We may update these terms and will show the date of the latest version. They are governed by the law of England and Wales. If you are a consumer, you keep any protection given by the law where you live.</p>
+    <p>Last updated: 9 December 2026.</p>
+  </section>
+</Base>

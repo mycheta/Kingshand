@@ -39,6 +39,17 @@
     t.finished.finally(() => style.remove());
   });
 
+  // ---------- currency ----------
+  const currencies = $$('[data-set-currency]');
+  const showCurrency = () => currencies.forEach((b) =>
+    b.setAttribute('aria-pressed', String(b.dataset.setCurrency === root.dataset.currency)));
+  currencies.forEach((b) => b.addEventListener('click', () => {
+    root.dataset.currency = b.dataset.setCurrency;
+    try { localStorage.setItem('kh-currency', b.dataset.setCurrency); } catch { /* private mode */ }
+    showCurrency();
+  }));
+  showCurrency();
+
   // ---------- mobile menu ----------
   const menuButton = $('.menu-toggle');
   const menu = $('#menu');
