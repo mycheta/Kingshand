@@ -190,6 +190,13 @@
     if (e.target.getAttribute('aria-invalid') === 'true') validate(e.target);
   });
 
+  const sent = $('#sent');
+  $('button', sent).addEventListener('click', () => {
+    sent.hidden = true;
+    form.hidden = false;
+    form.elements.namedItem('name').focus();
+  });
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     status.textContent = '';
@@ -205,7 +212,11 @@
       const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
       if (!res.ok) throw new Error(res.status);
       form.reset();
-      status.textContent = 'Thank you. Your enquiry is with us.';
+      $('[data-sent-email]', sent).textContent = data.get('email');
+      form.hidden = true;
+      sent.hidden = false;
+      $('h2', sent).focus({ preventScroll: true });
+      sent.scrollIntoView({ block: 'center' });
     } catch {
       status.textContent = `That didn’t send. Please try again, or email ${email}.`;
     }
