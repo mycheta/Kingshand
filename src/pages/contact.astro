@@ -9,7 +9,7 @@ import { enquiry } from '../config';
   <PageHead title="Say the word" lede="Tell us what you’d like off your plate. A few lines are plenty." />
 
   <section class="section enquire">
-    <form id="enquiry" novalidate data-email={enquiry.email} data-endpoint={enquiry.endpoint}>
+    <form id="enquiry" novalidate data-email={enquiry.email} method="post" action={enquiry.endpoint} data-endpoint={enquiry.endpoint}>
       <div class="pair">
         <div class="field">
           <label for="name">Your name</label>
@@ -33,6 +33,10 @@ import { enquiry } from '../config';
         <label for="message">What would you like handled?</label>
         <textarea id="message" name="message" rows="6" required></textarea>
         <p class="error" id="message-error"></p>
+      </div>
+      <div class="trap" aria-hidden="true">
+        <label for="company_url">Leave this empty</label>
+        <input id="company_url" name="company_url" tabindex="-1" autocomplete="off" />
       </div>
       <button class="btn" type="submit">Send enquiry</button>
       <p class="status" role="status"></p>

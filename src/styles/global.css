@@ -385,3 +385,6 @@ html[data-currency="ngn"] .ngn { display: inline; }
   .tools .icon { width: 2.5rem; height: 2.5rem; }
   .currency button { min-width: 2rem; height: 2rem; }
 }
+
+/* Spam trap on the enquiry form: off screen, never shown to people. */
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

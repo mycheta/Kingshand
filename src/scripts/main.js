@@ -196,29 +196,20 @@
     const bad = Object.keys(messages).map((n) => form.elements.namedItem(n)).filter((f) => !validate(f));
     if (bad.length) { bad[0].focus(); return; }
 
-    const { email = '', endpoint = '' } = form.dataset;
+    const { email, endpoint } = form.dataset;
     const data = new FormData(form);
 
-    if (endpoint) {
-      button.disabled = true;
-      button.textContent = 'Sending…';
-      try {
-        const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-        if (!res.ok) throw new Error(res.status);
-        form.reset();
-        status.textContent = 'Thank you. Your enquiry is with us.';
-      } catch {
-        status.textContent = 'That didn’t send. Please check your connection and try again.';
-      }
-      button.disabled = false;
-      button.textContent = 'Send enquiry';
-    } else if (email) {
-      const subject = `Enquiry: ${data.get('service')}`;
-      const body = `${data.get('message')}\n\n${data.get('name')}\n${data.get('email')}`;
-      location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      status.textContent = 'Your email app should open with the message ready. Press send there.';
-    } else {
-      status.textContent = 'This form isn’t connected yet, so nothing was sent.';
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    try {
+      const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(res.status);
+      form.reset();
+      status.textContent = 'Thank you. Your enquiry is with us.';
+    } catch {
+      status.textContent = `That didn’t send. Please try again, or email ${email}.`;
     }
+    button.disabled = false;
+    button.textContent = 'Send enquiry';
   });
 })();
