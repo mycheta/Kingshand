@@ -2,6 +2,8 @@ import type { APIRoute } from 'astro';
 import { getSecret } from 'astro:env/server';
 import nodemailer from 'nodemailer';
 import { services } from '../../data/services';
+import { enquiryEmail } from '../../lib/enquiryEmail';
+import logo from '../../assets/mail-logo.png?inline';
 
 export const prerender = false;
 
@@ -58,8 +60,8 @@ export const POST: APIRoute = async ({ request }) => {
       from: { name: getSecret('MAIL_FROM_NAME') || 'Kingshand', address: getSecret('MAIL_FROM_ADDRESS') || user },
       to,
       replyTo: { name, address: email },
-      subject: `Enquiry: ${service} (${name})`,
-      text: `Name: ${name}\nEmail: ${email}\nService: ${service}\n\n${message}\n`,
+      ...enquiryEmail({ name, email, service, message }, 'logo@kingshand'),
+      attachments: [{ filename: 'kingshand.png', path: logo, cid: 'logo@kingshand' }],
     });
   } catch (error) {
     console.error('Enquiry not sent:', (error as Error).message);
