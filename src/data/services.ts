@@ -49,6 +49,22 @@ export const services: Service[] = [
     fit: 'you want to show up consistently without spending your evenings making posts.',
   },
   {
+    id: 'ads', name: 'Paid advertising management', price: '', per: '', tone: 'royal',
+    short: 'Meta, TikTok and LinkedIn ads: media buying, creative, testing and reporting.',
+    long: 'We plan, buy and manage your paid campaigns on Meta (Facebook and Instagram), TikTok and LinkedIn. Ad spend is separate from our fee, and you pay it straight to the platforms.',
+    items: ['Meta ads', 'TikTok ads', 'LinkedIn ads', 'Media buying and budgets', 'Audience targeting', 'Ad creative', 'Testing and reporting'],
+    cta: 'Request a quote',
+    fit: 'you want to pay to reach more of the right people without learning every ad platform yourself.',
+  },
+  {
+    id: 'marketers', name: 'Managed digital marketers', price: '', per: '', tone: 'gold',
+    short: 'A digital marketer working on your marketing, with management oversight.',
+    long: 'Our digital marketers can work on your marketing with you. A dedicated management team oversees their work and gives your business a point of contact.',
+    items: ['Marketing plans', 'Campaigns', 'Reporting', 'Other agreed marketing tasks', 'Managed and overseen'],
+    cta: 'Get a marketer',
+    fit: 'you need someone to own your marketing but aren’t ready to recruit and manage them yourself.',
+  },
+  {
     id: 'assistants', name: 'Managed virtual assistant services', price: '£350', priceNgn: '₦250,000', per: 'per month', tone: 'paper',
     short: 'Emails, schedules, customer enquiries and agreed admin, with management oversight.',
     long: 'Our virtual assistants can manage your day-to-day admin. A dedicated management team oversees their work and gives your business a point of contact.',

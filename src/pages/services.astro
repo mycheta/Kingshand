@@ -6,8 +6,8 @@ import Cta from '../components/Cta.astro';
 import Price from '../components/Price.astro';
 import { services } from '../data/services';
 ---
-<Base title="Services and prices | Kingshand" description="Website development, maintenance, apps, social media management and managed virtual assistants.">
-  <PageHead title="Services and prices" lede="Prices are shown where we can fix them. Apps are quoted, because no two are the same.">
+<Base title="Services and prices | Kingshand" description="Website development, maintenance, apps, social media management, paid advertising, digital marketers and virtual assistants.">
+  <PageHead title="Services and prices" lede="Prices are shown where we can fix them. Everything else is quoted to fit the job.">
     <nav class="jump" aria-label="Services on this page">
       {services.map((s) => <a href={`#${s.id}`}>{s.name}</a>)}
     </nav>
