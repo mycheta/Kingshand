@@ -12,7 +12,7 @@ export const faq: QuestionGroup[] = [
       { q: 'How much is an app?', a: 'Apps are quoted individually. <a href="/contact/?service=apps">Tell us what it needs to do</a> and request a quote.' },
       { q: 'How much are paid ads and digital marketers?', a: 'Both are quoted individually. Tell us about your <a href="/contact/?service=ads">advertising</a> or the <a href="/contact/?service=marketers">marketer you need</a> and request a quote.' },
       { q: 'Is ad spend included in your fee?', a: 'No. Ad spend is separate from our management fee, and you pay it straight to Meta, TikTok or LinkedIn.' },
-      { q: 'What are the monthly services?', a: `Social media management is ${money('£300', '₦300,000')} per month. Managed virtual assistant services are ${money('£350', '₦250,000')} per month.` },
+      { q: 'What are the monthly services?', a: `Social media management is ${money('£300', '₦300,000')} per month. Managed virtual assistant services are ${money('£350', '₦350,000')} per month.` },
     ],
   },
   {

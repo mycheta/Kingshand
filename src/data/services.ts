@@ -65,7 +65,7 @@ export const services: Service[] = [
     fit: 'you need someone to own your marketing but aren’t ready to recruit and manage them yourself.',
   },
   {
-    id: 'assistants', name: 'Managed virtual assistant services', price: '£350', priceNgn: '₦250,000', per: 'per month', tone: 'paper',
+    id: 'assistants', name: 'Managed virtual assistant services', price: '£350', priceNgn: '₦350,000', per: 'per month', tone: 'paper',
     short: 'Emails, schedules, customer enquiries and agreed admin, with management oversight.',
     long: 'Our virtual assistants can manage your day-to-day admin. A dedicated management team oversees their work and gives your business a point of contact.',
     items: ['Emails', 'Schedules', 'Customer enquiries', 'Other agreed admin', 'Managed and overseen'],
