@@ -29,7 +29,7 @@ export const POST: APIRoute = async ({ request }) => {
   const email = field('email');
   const message = field('message');
   const service = services.find((s) => s.name === field('service'))?.name ?? 'Not sure yet';
-  const source = Object.values(sources).flat().find((s) => s === field('source')) ?? '';
+  const source = sources.find((s) => s === field('source')) ?? '';
 
   const valid =
     name.length > 0 && name.length <= 100 &&

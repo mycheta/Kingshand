@@ -291,6 +291,15 @@ label { display: block; font-weight: 600; margin-bottom: .4rem; }
 input, select, textarea { width: 100%; font: inherit; color: var(--text); background-color: var(--surface); border: 2px solid transparent; border-radius: .75rem; padding: .85rem 1rem; min-height: 3.25rem; caret-color: var(--focus); transition: border-color .2s, background-color .2s; }
 select { appearance: none; padding-right: 3rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23808cbf' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-position: right 1rem center; background-size: 1.25rem; background-repeat: no-repeat; }
 textarea { resize: vertical; }
+.dropdown { position: relative; }
+.dropdown-button { width: 100%; font: inherit; text-align: left; color: var(--text); background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23808cbf' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1rem center / 1.25rem; border: 2px solid transparent; border-radius: .75rem; padding: .85rem 3rem .85rem 1rem; min-height: 3.25rem; cursor: pointer; transition: border-color .2s, background-color .2s; }
+.dropdown-button:focus, .dropdown-button[aria-expanded="true"] { outline: none; border-color: var(--focus); background-color: var(--raised); }
+.dropdown-list { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + .4rem); margin: 0; padding: .4rem; list-style: none; max-height: 17rem; overflow-y: auto; overscroll-behavior: contain; background: var(--raised); border: 1px solid var(--line); border-radius: .75rem; box-shadow: var(--shadow); }
+.dropdown-list[hidden] { display: none; }
+.dropdown-list li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 0; padding: .65rem .75rem; border-radius: .5rem; color: var(--text); cursor: pointer; }
+.dropdown-list li.active { background: var(--surface); }
+.dropdown-list li[aria-selected="true"] { font-weight: 600; }
+.dropdown-list li[aria-selected="true"]::after { content: "✓"; }
 input:focus, select:focus, textarea:focus { outline: none; border-color: var(--focus); background-color: var(--raised); }
 [aria-invalid="true"] { border-color: var(--error); }
 .error { color: var(--error); font-size: .95rem; font-weight: 500; }

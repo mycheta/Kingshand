@@ -35,9 +35,7 @@ import { enquiry } from '../config';
           <label for="source">How did you hear about us? (optional)</label>
           <select id="source" name="source">
             <option value="">Choose one</option>
-            {Object.entries(sources).map(([group, options]) => (
-              <optgroup label={group}>{options.map((o) => <option>{o}</option>)}</optgroup>
-            ))}
+            {sources.map((o) => <option>{o}</option>)}
           </select>
         </div>
         <div class="field">

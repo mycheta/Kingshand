@@ -178,6 +178,85 @@
   const option = [...form.elements.service.options].find((o) => o.dataset.id === wanted);
   if (option) option.selected = true;
 
+  // Custom dropdowns. The native select stays in the form, hidden, and holds the value.
+  $$('select', form).forEach((select) => {
+    const label = $(`label[for="${select.id}"]`, form);
+    label.id = `${select.id}-label`;
+    const wrap = document.createElement('div');
+    wrap.className = 'dropdown';
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'dropdown-button';
+    trigger.id = `${select.id}-button`;
+    const list = document.createElement('ul');
+    list.className = 'dropdown-list';
+    list.id = `${select.id}-list`;
+    list.hidden = true;
+    for (const [k, v] of Object.entries({ role: 'combobox', 'aria-haspopup': 'listbox', 'aria-expanded': 'false', 'aria-controls': list.id, 'aria-labelledby': label.id })) trigger.setAttribute(k, v);
+    list.setAttribute('role', 'listbox');
+    list.setAttribute('aria-labelledby', label.id);
+    let active = 0;
+    const items = [...select.options].map((o, i) => {
+      const li = document.createElement('li');
+      li.id = `${select.id}-option-${i}`;
+      li.setAttribute('role', 'option');
+      li.textContent = o.text;
+      li.addEventListener('pointermove', () => activate(i));
+      li.addEventListener('click', () => choose(i));
+      list.append(li);
+      return li;
+    });
+    const sync = () => {
+      trigger.textContent = select.options[select.selectedIndex].text;
+      items.forEach((li, i) => li.setAttribute('aria-selected', String(i === select.selectedIndex)));
+    };
+    function activate(i) {
+      active = (i + items.length) % items.length;
+      items.forEach((li, n) => li.classList.toggle('active', n === active));
+      trigger.setAttribute('aria-activedescendant', items[active].id);
+    }
+    function open(show) {
+      list.hidden = !show;
+      trigger.setAttribute('aria-expanded', String(show));
+      if (!show) return trigger.removeAttribute('aria-activedescendant');
+      activate(select.selectedIndex);
+      items[active].scrollIntoView({ block: 'nearest' });
+    }
+    function choose(i) {
+      select.selectedIndex = i;
+      sync();
+      open(false);
+      trigger.focus();
+    }
+    list.addEventListener('pointerdown', (e) => e.preventDefault());
+    trigger.addEventListener('click', () => open(list.hidden));
+    trigger.addEventListener('blur', () => open(false));
+    trigger.addEventListener('keydown', (e) => {
+      if (list.hidden) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(true); }
+        return;
+      }
+      const moves = { ArrowDown: active + 1, ArrowUp: active - 1, Home: 0, End: items.length - 1 };
+      if (e.key in moves) {
+        e.preventDefault();
+        activate(moves[e.key]);
+        items[active].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        choose(active);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        open(false);
+      }
+    });
+    label.htmlFor = trigger.id;
+    select.hidden = true;
+    wrap.append(trigger, list);
+    select.after(wrap);
+    form.addEventListener('reset', () => setTimeout(sync));
+    sync();
+  });
+
   function validate(field) {
     const ok = field.value.trim() !== '' && field.checkValidity();
     field.setAttribute('aria-invalid', String(!ok));
