@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Photo from '../components/Photo.astro';
 import { services } from '../data/services';
+import { sources } from '../data/sources';
 import { enquiry } from '../config';
 ---
 <Base title="Contact | Kingshand" description="Send Kingshand an enquiry.">
@@ -28,6 +29,15 @@ import { enquiry } from '../config';
           <select id="service" name="service">
             <option>Not sure yet</option>
             {services.map((s) => <option value={s.name} data-id={s.id}>{s.name}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="source">How did you hear about us? (optional)</label>
+          <select id="source" name="source">
+            <option value="">Choose one</option>
+            {Object.entries(sources).map(([group, options]) => (
+              <optgroup label={group}>{options.map((o) => <option>{o}</option>)}</optgroup>
+            ))}
           </select>
         </div>
         <div class="field">

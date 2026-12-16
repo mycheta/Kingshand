@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { getSecret } from 'astro:env/server';
 import nodemailer from 'nodemailer';
 import { services } from '../../data/services';
+import { sources } from '../../data/sources';
 import { enquiryEmail } from '../../lib/enquiryEmail';
 import logo from '../../assets/mail-logo.png?inline';
 
@@ -28,6 +29,7 @@ export const POST: APIRoute = async ({ request }) => {
   const email = field('email');
   const message = field('message');
   const service = services.find((s) => s.name === field('service'))?.name ?? 'Not sure yet';
+  const source = Object.values(sources).flat().find((s) => s === field('source')) ?? '';
 
   const valid =
     name.length > 0 && name.length <= 100 &&
@@ -60,7 +62,7 @@ export const POST: APIRoute = async ({ request }) => {
       from: { name: getSecret('MAIL_FROM_NAME') || 'Kingshand', address: getSecret('MAIL_FROM_ADDRESS') || user },
       to,
       replyTo: { name, address: email },
-      ...enquiryEmail({ name, email, service, message }, 'logo@kingshand'),
+      ...enquiryEmail({ name, email, service, source, message }, 'logo@kingshand'),
       attachments: [{ filename: 'kingshand.png', path: logo, cid: 'logo@kingshand' }],
     });
   } catch (error) {
